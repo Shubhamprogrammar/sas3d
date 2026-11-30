@@ -112,7 +112,6 @@ export const SITE = {
   whatsappNumber: "918850093749",
   location: "Remote — worldwide",
   foundingYear: 2025,
-  teamSize: 3,
   combinedYears: 1,
   projectsDelivered: 9,
   happyClients: 8,

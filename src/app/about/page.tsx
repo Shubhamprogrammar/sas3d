@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 const stats = [
   { value: SITE.foundingYear, label: "Founded" },
-  { value: `${SITE.teamSize}`, label: "Team members" },
+  { value: `${SITE.happyClients}+`, label: "Happy clients" },
   { value: `${SITE.combinedYears}+`, label: "Combined years" },
   { value: `${SITE.projectsDelivered}+`, label: "Projects delivered" },
 ];
@@ -31,7 +31,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About us"
-        title="A small team with a senior bar"
+        title="Specialist expertise, a senior bar"
         description="SAS3D started with one laptop and a simple belief: clients deserve senior work without agency overhead."
       />
 
@@ -50,7 +50,7 @@ export default function AboutPage() {
                   We believe in direct collaboration between clients and engineers. From planning and development to deployment, our founders stay actively involved, ensuring every project gets the right expertise, attention, and transparent communication.
                 </p>
                 <p>
-                 We choose to stay a focused three-person team by design. No unnecessary management layers, no empty promises — just thoughtful engineering, honest collaboration, and reliable digital solutions that help businesses grow.
+                 We keep our structure focused by design. No unnecessary management layers, no empty promises — just thoughtful engineering, honest collaboration, and reliable digital solutions that help businesses grow.
                 </p>
               </div>
             </div>

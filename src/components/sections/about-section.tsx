@@ -18,8 +18,8 @@ export function   AboutSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="About us"
-          title="A small team, a senior bar"
-          description={`${SITE.name} started in ${SITE.foundingYear} with one laptop and a simple belief: clients deserve senior work without agency overhead. Today we're a ${SITE.teamSize}-person team with ${SITE.combinedYears} combined years shipping products together.`}
+          title="Specialist expertise, a senior bar"
+          description={`${SITE.name} started in ${SITE.foundingYear} with one laptop and a simple belief: clients deserve senior work without agency overhead. Today our frontend, backend, DevOps and AI specialists ship products together, end to end.`}
           action={{ label: "More about us", href: "/about" }}
         />
 
@@ -56,14 +56,14 @@ export function   AboutSection() {
             />
             <div className="relative">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                Team size & structure
+                Team structure
               </p>
               <h3 className="mt-4 text-3xl font-bold tracking-tight">
-                A focused {SITE.teamSize}-person team
+                Specialists in every layer
               </h3>
               <p className="mt-3 text-base leading-7 text-muted-foreground">
-                Three experienced engineers. One shared goal: build great
-                products and help your business grow.
+                Dedicated experts across the stack. One shared goal: build
+                great products and help your business grow.
               </p>
               <div className="mt-6 flex flex-col items-stretch gap-2 sm:flex-row">
                 {structure.map((item, index) => (
@@ -88,7 +88,7 @@ export function   AboutSection() {
                   <Zap className="size-4 fill-current" />
                 </span>
                 <p className="text-sm leading-6 text-muted-foreground">
-                  A lean team with senior expertise, delivering end-to-end
+                  Senior-led delivery with specialist expertise, providing end-to-end
                   solutions — from concept to deployment.
                 </p>
               </div>
