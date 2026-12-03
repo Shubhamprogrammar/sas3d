@@ -113,11 +113,11 @@ No dependencies were added and no `.env` files were touched.
 | API: cross-origin `Origin` | 403 |
 | API: 30 KB body | 413 |
 | API: 7 rapid requests from one IP | 5 × 400, then 2 × 429 |
-| API: valid inquiry without `RESEND_API_KEY` | 503, and the form shows its error state |
+| API: valid inquiry without `RESEND_API_KEY` | 503, and the form shows its error state (Resend has since been replaced by Nodemailer SMTP; see `docs/manual-setup-checklist.md`) |
 | Rendered service page | Unique title, description, canonical, OG and Twitter tags; one `<h1>`; Service/FAQ/Breadcrumb JSON-LD |
 
 **Not verified:**
-- **Real email delivery:** no Resend key was configured, so no real email was sent. Delivery has not been confirmed.
+- **Real email delivery:** no Resend key was configured, so no real email was sent. Delivery has not been confirmed. (Email now goes through Nodemailer SMTP instead of Resend; delivery through Gmail still needs a real test.)
 - **Browser and viewport checks** (360/390/768/1024/1440 px), the client-side form flow, and the WhatsApp/mailto links on a device: the browser extension was unavailable, so these were not run. Check them manually (see the checklist).
 
 ## Remaining limitations
@@ -131,8 +131,8 @@ No dependencies were added and no `.env` files were touched.
 - **Contact page:** the "Based" card is still an `<a href="#">`. This is a pre-existing minor accessibility issue.
 
 ## Deployment instructions
-1. Complete the external setup in `docs/manual-setup-checklist.md` (Resend domain, env vars).
-2. Set `RESEND_API_KEY`, `CONTACT_EMAIL` and `CONTACT_FROM` in the hosting provider's environment settings.
+1. Complete the external setup in `docs/manual-setup-checklist.md` (Gmail App Password, MongoDB Atlas, env vars).
+2. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_EMAIL`, `MONGODB_URI` and `ADMIN_PASSWORD` in the hosting provider's environment settings.
 3. Merge `dev-shubh` into `main` through a reviewed PR. The host builds with `npm run build`.
 4. After deployment, run the real-world tests in the checklist.
 

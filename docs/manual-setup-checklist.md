@@ -26,12 +26,17 @@
 - [ ] Review the service-page copy (problems, FAQs, technologies) for accuracy
 
 ## C. Requires external account configuration
-- [ ] Create or verify a Resend account and get an API key (https://resend.com/api-keys)
-- [ ] Verify the `sas3d.in` domain in Resend by adding the DNS records it gives (SPF/DKIM). Without this, the default `onboarding@resend.dev` sender **only delivers to the Resend account owner's email**, and visitor confirmations will fail
+- [ ] Email is sent over SMTP with Nodemailer (`src/lib/mailer.ts`). For Gmail, turn on 2-Step Verification for `sas3dev@gmail.com`, then create an App Password at https://myaccount.google.com/apppasswords. Gmail allows about 500 emails a day (each inquiry sends 2)
+- [ ] Create a MongoDB Atlas cluster for storing inquiries, and allow Vercel under Network Access (`0.0.0.0/0`). If the database password contains `@`, `:`, `/`, `#` or `%`, URL-encode it in the connection string (for example `@` → `%40`)
 - [ ] In the hosting provider's environment variables (not in git), set:
-  - `RESEND_API_KEY=<your key>`
+  - `SMTP_HOST=smtp.gmail.com`
+  - `SMTP_PORT=465`
+  - `SMTP_USER=sas3dev@gmail.com`
+  - `SMTP_PASS=<16-character App Password, without spaces>`
   - `CONTACT_EMAIL=sas3dev@gmail.com`
-  - `CONTACT_FROM=SAS3D <hello@sas3d.in>` (any address on the verified domain)
+  - Optional: `MAIL_FROM=SAS3D <sas3dev@gmail.com>` (Gmail only allows `SMTP_USER` or one of its verified "Send mail as" aliases)
+  - `MONGODB_URI=<Atlas connection string>`
+  - `ADMIN_PASSWORD=<long random value>` for the inquiries dashboard at `/admin-dashboard` (admin is disabled when unset)
 - [ ] Optional: add a shared rate-limit store (Upstash Redis) if spam gets through
 - [ ] Submit `https://sas3d.in/sitemap.xml` in Google Search Console
 

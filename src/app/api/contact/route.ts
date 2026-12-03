@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
+import type { ObjectId } from "mongodb";
 
 import { SITE } from "@/lib/constants";
+import { getTransporter, isMailerConfigured, mailFrom } from "@/lib/mailer";
+import { getContactsCollection } from "@/lib/mongodb";
 import { rateLimit } from "@/lib/rate-limit";
 import {
   HONEYPOT_FIELD,
@@ -72,9 +74,35 @@ const CONFIRMATION_TEXT = [
   "",
   `— ${SITE.shortName}`,
   SITE.url,
-  "",
-  "You received this email because this address was entered in the contact form on our website. If this wasn't you, you can ignore it.",
 ].join("\n");
+
+/** Store the inquiry first so it is kept even if email delivery fails. Returns null when it couldn't be saved. */
+async function saveInquiry(data: ContactData, ip: string, userAgent: string | null) {
+  try {
+    const contacts = await getContactsCollection();
+    const { insertedId } = await contacts.insertOne({
+      ...data,
+      status: "new",
+      emailSent: false,
+      createdAt: new Date(),
+      ip,
+      userAgent,
+    });
+    return insertedId;
+  } catch (error) {
+    console.error("[contact] Failed to save inquiry:", error);
+    return null;
+  }
+}
+
+async function markEmailSent(id: ObjectId) {
+  try {
+    const contacts = await getContactsCollection();
+    await contacts.updateOne({ _id: id }, { $set: { emailSent: true } });
+  } catch (error) {
+    console.error("[contact] Failed to update inquiry:", error);
+  }
+}
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) {
@@ -125,49 +153,47 @@ export async function POST(request: Request) {
     return json({ error: "Please check the highlighted fields", fieldErrors }, 400);
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("[contact] RESEND_API_KEY is not set; inquiry could not be delivered.");
+  const data = parsed.data;
+  const savedId = await saveInquiry(data, ip, request.headers.get("user-agent"));
+
+  if (!isMailerConfigured()) {
+    console.error("[contact] SMTP_HOST, SMTP_USER or SMTP_PASS is not set; inquiry could not be emailed.");
+    if (savedId) return json({ ok: true }, 200);
     return json({ error: "The inquiry service is temporarily unavailable" }, 503);
   }
 
-  const data = parsed.data;
   const contactEmail = process.env.CONTACT_EMAIL || SITE.email;
-  const from = process.env.CONTACT_FROM || `${SITE.shortName} <onboarding@resend.dev>`;
-  const resend = new Resend(apiKey);
+  const from = mailFrom();
+  const transporter = getTransporter();
 
   try {
-    const notification = await resend.emails.send({
+    await transporter.sendMail({
       from,
-      to: [contactEmail],
+      to: contactEmail,
       replyTo: data.email,
       subject: `New inquiry: ${data.service} — ${data.name}`,
       text: notificationText(data, ip),
     });
-    if (notification.error) {
-      console.error("[contact] Notification email failed:", notification.error.message);
-      return json({ error: "We couldn't send your inquiry" }, 502);
-    }
   } catch (error) {
-    console.error("[contact] Notification email threw:", error);
+    console.error("[contact] Notification email failed:", error);
+    if (savedId) return json({ ok: true }, 200);
     return json({ error: "We couldn't send your inquiry" }, 502);
   }
+
+  if (savedId) await markEmailSent(savedId);
 
   // The inquiry has reached the team at this point. A failed confirmation
   // email is logged but does not turn the visitor's submission into an error.
   try {
-    const confirmation = await resend.emails.send({
+    await transporter.sendMail({
       from,
-      to: [data.email],
+      to: data.email,
       replyTo: contactEmail,
       subject: `We've received your inquiry — ${SITE.shortName}`,
       text: CONFIRMATION_TEXT,
     });
-    if (confirmation.error) {
-      console.warn("[contact] Confirmation email failed:", confirmation.error.message);
-    }
   } catch (error) {
-    console.warn("[contact] Confirmation email threw:", error);
+    console.warn("[contact] Confirmation email failed:", error);
   }
 
   return json({ ok: true }, 200);

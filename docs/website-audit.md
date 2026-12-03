@@ -10,8 +10,8 @@ Audit date: 2026-11-22 · Branch audited: `dev-shubh` (commit `6152899`)
 | Styling | Tailwind CSS v4, shadcn/ui components on Radix UI, `tw-animate-css`, light/dark theme toggle |
 | Fonts | `next/font/google`: Geist, Geist Mono, Instrument Serif |
 | Validation | zod 4 |
-| Email | Resend (`resend` SDK) in `src/app/api/contact/route.ts` |
-| Database / auth | None |
+| Email | Resend (`resend` SDK) in `src/app/api/contact/route.ts` (since replaced by Nodemailer SMTP in `src/lib/mailer.ts`) |
+| Database / auth | None (since added: MongoDB Atlas for inquiries, password-protected `/admin-dashboard`) |
 | Content | TypeScript data files in `src/data/` (projects, services, team, pricing, testimonials, terms) |
 | SEO | Per-page `metadata`, `sitemap.ts`, `robots.ts`, generated OG image, JSON-LD (`src/lib/structured-data.ts`) |
 | Tests | None (no test script) |
