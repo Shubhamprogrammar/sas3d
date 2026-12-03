@@ -245,7 +245,7 @@ export const services: Service[] = [
         description: "Software for a process unique to your industry or company.",
       },
     ],
-    relatedProjects: ["customer-management-platform", "launchflow-internal-ops", "streamify-social-learning"],
+    relatedProjects: ["storeassist-ai-customer-support", "customer-management-platform", "launchflow-internal-ops"],
     faqs: [
       {
         question: "Should we build custom software or use an existing tool?",
@@ -379,7 +379,7 @@ export const services: Service[] = [
         description: "Generate documents, reports and exports on a schedule.",
       },
     ],
-    relatedProjects: ["launchflow-internal-ops", "customer-management-platform"],
+    relatedProjects: ["storeassist-ai-customer-support", "launchflow-internal-ops", "customer-management-platform"],
     faqs: [
       {
         question: "Which processes are good candidates for automation?",
@@ -512,7 +512,7 @@ export const services: Service[] = [
         description: "Internal assistants that help staff find information and complete routine tasks.",
       },
     ],
-    relatedProjects: [],
+    relatedProjects: ["storeassist-ai-customer-support"],
     faqs: [
       {
         question: "Is our data used to train AI models?",

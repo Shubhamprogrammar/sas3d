@@ -62,18 +62,20 @@ export function ProjectCard({
         </p>
       </div>
 
-      <div className="mt-auto grid grid-cols-3 divide-x divide-border rounded-xl border border-border bg-muted/40">
+      {/* One row per highlight so long words never split across lines. */}
+      <dl className="mt-auto divide-y divide-border rounded-xl border border-border bg-muted/40">
         {project.results.slice(0, 3).map((metric) => (
-          <div key={metric.label} className="min-w-0 px-3 py-4">
-            <p className="break-words text-sm font-semibold tracking-tight sm:text-base">
+          <div
+            key={metric.label}
+            className="flex items-baseline justify-between gap-4 px-4 py-2.5"
+          >
+            <dt className="min-w-0 text-xs text-muted-foreground">{metric.label}</dt>
+            <dd className="shrink-0 text-right text-sm font-semibold tracking-tight">
               {metric.value}
-            </p>
-            <p className="mt-0.5 break-words text-xs text-muted-foreground">
-              {metric.label}
-            </p>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </Link>
   );
 }

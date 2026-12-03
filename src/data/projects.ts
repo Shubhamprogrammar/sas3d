@@ -2,6 +2,40 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "storeassist-ai-customer-support",
+    title: "StoreAssist AI — chat and voice customer support for online stores",
+    client: "StoreAssist AI",
+    year: "2026",
+    category: "AI Solutions",
+    role: ["Product Design", "AI Engineering", "Web Development", "Backend Development", "Devops"],
+    status: "live",
+    cover: "/images/projects/support_1.png",
+    gallery: [
+      "/images/projects/support_1.png",
+      "/images/projects/support_2.png",
+      "/images/projects/support_3.png",
+    ],
+    excerpt:
+      "A multi-store SaaS that gives each online store an AI chat and voice assistant. It answers from the store’s own policies, tracks orders, starts returns and hands conversations to the team when needed — built with Next.js, Node.js, FastAPI and PostgreSQL.",
+    problem:
+      "Online stores answer the same questions all day: where is my order, can I return this, is this item in stock. Small support teams fall behind, shoppers wait for replies, and many shoppers prefer to ask in Hindi or Hinglish rather than English. Generic chatbots can’t see the store’s orders or policies, so they can’t actually solve these requests.",
+    solution:
+      "StoreAssist AI gives each store a chat and voice widget for its website, plus a dashboard for its team. The AI assistant answers from the store’s own policy documents, searches the catalogue for products, prices and stock, and — once a shopper verifies who they are — looks up orders and tracking, starts returns and cancels unshipped orders after the shopper confirms. When it can’t help, it hands the chat to a person in a live inbox with a summary of the conversation.",
+    approach: [
+      "Mapped the most common shopper requests — order status, returns, product questions and requests for a person — and defined what the assistant may do on its own and what needs the shopper’s confirmation or a human.",
+      "Designed an embeddable chat and voice widget, a live inbox for human handover, and a dashboard covering conversations, orders, returns, products, the knowledge base and AI settings.",
+      "Built a Next.js frontend, an Express and TypeScript backend with PostgreSQL and Redis, and a FastAPI AI service with retrieval over store documents (pgvector), shopper memory, and English, Hindi and Hinglish support by text or voice.",
+    ],
+    results: [
+      { label: "Support channels", value: "Chat + Voice" },
+      { label: "Languages: English, Hindi, Hinglish", value: "3" },
+      { label: "Human handover with summary", value: "Built-in" },
+    ],
+    liveUrl: "https://supportly.sas3d.in",
+    tags: ["AI Chatbot", "RAG", "Voice", "SaaS", "E-commerce"],
+    featured: true,
+  },
+  {
     slug: "tomato-food-delivery",
     title: "A full-stack food delivery platform with real-time ordering and admin controls",
     client: "Tomato",
@@ -35,7 +69,39 @@ export const projects: Project[] = [
     tags: ["Food Delivery", "Full-Stack", "React"],
     featured: true,
   },
-{
+  {
+    slug: "celebcart-grocery-platform",
+    title: "CelebCart — an online grocery store for everyday essentials",
+    client: "CelebCart",
+    year: "2025",
+    category: "E-commerce",
+    role: ["Product Design", "UX Research", "Design System", "Web Development", "Devops"],
+    status: "live",
+    cover: "/images/projects/celeb_1.png",
+    gallery: [
+      "/images/projects/celeb_1.png",
+      "/images/projects/celeb_2.png",
+    ],
+    excerpt:
+      "A convenient online grocery platform that connects customers with everyday essentials and makes ordering fresh groceries for doorstep delivery simple and hassle-free.",
+    problem:
+      "Customers often had to visit multiple stores or deal with inconvenient shopping experiences to find their everyday grocery essentials. The existing experience lacked a simple way to discover products, manage a shopping cart, and place grocery orders for convenient doorstep delivery.",
+    solution:
+      "We designed and developed a user-friendly grocery platform that brings essential products into a single online marketplace. Customers can browse categories, discover products, manage their cart, and complete their orders through a simple and streamlined shopping experience designed for both desktop and mobile users.",
+    approach: [
+      "Researched common grocery shopping behaviors to understand how users discover products, compare options, manage their carts, and complete online orders.",
+      "Designed a simple category-based navigation and product discovery experience that makes frequently purchased groceries easy to find.",
+      "Built a responsive and scalable web application with a consistent design system, streamlined checkout flow, and reliable deployment architecture."
+    ],
+    results: [
+      { label: "Product discovery", value: "Simplified" },
+      { label: "Shopping experience", value: "Streamlined" },
+      { label: "Delivery ordering", value: "Easy & Fast" },
+    ],
+    liveUrl: "https://celebcart.sas3d.in",
+    tags: ["Grocery", "E-commerce", "Web App"],
+  },
+  {
     slug: "open-your-hearts",
     title: "A community-driven initiative for spreading kindness and support",
     client: "Open Your Hearts",
@@ -138,38 +204,6 @@ export const projects: Project[] = [
       { label: "Workflow clarity", value: "End-to-end" },
     ],
     tags: ["Internal Tools", "SaaS", "Web App"],
-  },
-  {
-    slug: "celebcart-grocery-platform",
-    title: "CelebCart — an online grocery store for everyday essentials",
-    client: "CelebCart",
-    year: "2025",
-    category: "E-commerce",
-    role: ["Product Design", "UX Research", "Design System", "Web Development", "Devops"],
-    status: "live",
-    cover: "/images/projects/celeb_1.png",
-    gallery: [
-      "/images/projects/celeb_1.png",
-      "/images/projects/celeb_2.png",
-    ],
-    excerpt:
-      "A convenient online grocery platform that connects customers with everyday essentials and makes ordering fresh groceries for doorstep delivery simple and hassle-free.",
-    problem:
-      "Customers often had to visit multiple stores or deal with inconvenient shopping experiences to find their everyday grocery essentials. The existing experience lacked a simple way to discover products, manage a shopping cart, and place grocery orders for convenient doorstep delivery.",
-    solution:
-      "We designed and developed a user-friendly grocery platform that brings essential products into a single online marketplace. Customers can browse categories, discover products, manage their cart, and complete their orders through a simple and streamlined shopping experience designed for both desktop and mobile users.",
-    approach: [
-      "Researched common grocery shopping behaviors to understand how users discover products, compare options, manage their carts, and complete online orders.",
-      "Designed a simple category-based navigation and product discovery experience that makes frequently purchased groceries easy to find.",
-      "Built a responsive and scalable web application with a consistent design system, streamlined checkout flow, and reliable deployment architecture."
-    ],
-    results: [
-      { label: "Product discovery", value: "Simplified" },
-      { label: "Shopping experience", value: "Streamlined" },
-      { label: "Delivery ordering", value: "Easy & Fast" },
-    ],
-    liveUrl: "https://celebcart.sas3d.in",
-    tags: ["Grocery", "E-commerce", "Web App"],
   },
   {
     slug: "streamify-social-learning",
